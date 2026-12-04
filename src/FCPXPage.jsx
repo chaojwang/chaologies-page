@@ -71,7 +71,7 @@ export default function FCPXPage({ onBack }) {
     <div style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink-900)", fontFamily: "var(--font-sans)", lineHeight: 1.5 }}>
 
       {/* NAV */}
-      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(244,242,236,0.88)", backdropFilter: "blur(12px)", borderBottom: "0.5px solid var(--line)", padding: "0 40px" }}>
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(255,255,255,0.88)", backdropFilter: "blur(12px)", borderBottom: "0.5px solid var(--line)", padding: "0 40px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "var(--ink-400)", letterSpacing: "0.06em", textTransform: "uppercase", fontFamily: "var(--font-sans)", padding: 0 }}>
             SimpleGrowth Academy
@@ -89,7 +89,7 @@ export default function FCPXPage({ onBack }) {
           <div style={{ background: "var(--paper)" }} />
           <div style={{ position: "relative" }}>
             <img src="/fcpx-chao.webp" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "85% center" }} alt="Chao" />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, var(--paper) 0%, rgba(244,242,236,0.6) 40%, transparent 80%)" }} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, var(--paper) 0%, rgba(255,255,255,0.6) 40%, transparent 80%)" }} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, var(--paper) 0%, transparent 30%)" }} />
           </div>
         </div>

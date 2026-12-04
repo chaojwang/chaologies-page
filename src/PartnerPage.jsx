@@ -186,6 +186,12 @@ function BrandCasePage({ brand, lang, setLang, onNavigate }) {
   );
 }
 
+const PARTNER_SHOTS = [
+  { src: "/photos/chao-desk-coffee.webp", w: 1157, h: 1600, pos: "50% 30%", alt: { zh: "Chao 坐在办公桌边，手里一杯咖啡", en: "Chao sitting on the edge of a desk with a coffee" } },
+  { src: "/photos/chao-door-ipad.webp", w: 1600, h: 1200, pos: "50% 50%", wide: true, alt: { zh: "门缝里看到 Chao 在办公桌前看 iPad", en: "Chao at his desk with an iPad, seen through a doorway" } },
+  { src: "/photos/chao-jacket-shoulder.webp", w: 1173, h: 1600, pos: "50% 30%", alt: { zh: "Chao 把外套搭在肩上，靠窗看手机", en: "Chao by the window, jacket over his shoulder" } },
+];
+
 export default function PartnerPage({ lang, setLang, data, onBack, onNavigate, brandSlug }) {
   const selectedBrand = brandSlug ? getBrand(brandSlug) : null;
   if (selectedBrand) {
@@ -251,6 +257,15 @@ export default function PartnerPage({ lang, setLang, data, onBack, onNavigate, b
           </div>
         </div>
       </header>
+
+      {/* PHOTOS：镜头前的样子（换图只改 PARTNER_SHOTS） */}
+      <section className="pp-shots" aria-label={lang === "en" ? "Photos of Chao" : "Chao 的照片"}>
+        {PARTNER_SHOTS.map((shot) => (
+          <figure key={shot.src} className={`pp-shot ${shot.wide ? "pp-shot-wide" : ""}`}>
+            <img src={shot.src} alt={tr(shot.alt, lang)} width={shot.w} height={shot.h} loading="lazy" style={{ objectPosition: shot.pos }} />
+          </figure>
+        ))}
+      </section>
 
       {/* BRANDS */}
       <section className="pp-sec pp-brand-section">
@@ -368,12 +383,12 @@ const CSS = `
 .pp-proof {
   display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .75fr); gap: 22px;
   margin-top: 44px; padding: 18px; border: 1px solid var(--line-2); border-radius: 22px;
-  background: rgba(255,255,255,.55); box-shadow: 0 18px 50px -40px rgba(53,40,19,.55);
+  background: rgba(255,255,255,.55); box-shadow: 0 18px 50px -40px rgba(0,0,0,.55);
 }
 .pp-stats { display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 8px; }
 .pp-stat {
   display: flex; flex-direction: column; gap: 5px; padding: 15px 13px; border-radius: 15px;
-  background: var(--surface); border: 1px solid rgba(223,217,205,.7);
+  background: var(--surface); border: 1px solid rgba(229,229,234,.7);
   transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
 }
 .pp-stat-primary { border-color: #e3d4b5; }
@@ -383,7 +398,7 @@ const CSS = `
 .pp-stat:nth-child(4) { --stat-wash: #e8edf8; --stat-line: #93a8d0; }
 .pp-stat:hover {
   z-index: 2; transform: translateY(-6px) rotate(-.35deg); background: var(--stat-wash);
-  border-color: var(--stat-line); box-shadow: 0 18px 28px -22px rgba(28,25,21,.72);
+  border-color: var(--stat-line); box-shadow: 0 18px 28px -22px rgba(29,29,31,.72);
 }
 .pp-stat b { font-family: var(--font-serif); font-size: clamp(21px, 2.5vw, 29px); font-weight: 600; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
 .pp-stat span { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
@@ -393,7 +408,7 @@ const CSS = `
 .pp-platform-bubble {
   position: relative; display: grid; place-items: center; width: 48px; height: 48px;
   margin-left: -14px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line);
-  box-shadow: 0 7px 18px -12px rgba(28,25,21,.65);
+  box-shadow: 0 7px 18px -12px rgba(29,29,31,.65);
   transition: margin var(--ease), transform var(--ease), box-shadow var(--ease), border-color var(--ease);
 }
 .pp-platform-bubble:first-child { margin-left: 0; }
@@ -403,7 +418,7 @@ const CSS = `
 .pp-platform-bubble:nth-child(2n) { --bubble-y: -6px; --bubble-r: 3deg; }
 .pp-platform-bubble:nth-child(3n) { --bubble-y: 5px; --bubble-r: -3deg; }
 .pp-platform-bubble:hover,
-.pp-platform-bubble:focus-visible { z-index: 4; border-color: #dfb866; box-shadow: 0 12px 24px -16px rgba(28,25,21,.72); transform: translateY(-8px) rotate(0deg) scale(1.08) !important; }
+.pp-platform-bubble:focus-visible { z-index: 4; border-color: #dfb866; box-shadow: 0 12px 24px -16px rgba(29,29,31,.72); transform: translateY(-8px) rotate(0deg) scale(1.08) !important; }
 .pp-platform-bubble:hover img,
 .pp-platform-bubble:focus-visible img { filter: none; opacity: 1; transform: scale(1.05); }
 .pp-platform-tip {
@@ -456,7 +471,7 @@ a.pp-brand:hover::after { left: 0; right: 0; }
 .pp-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .pp-why-intro { max-width: 62ch; margin-bottom: 22px; color: var(--ink-2); font-size: 15px; line-height: 1.7; }
 .pp-why-card { position: relative; min-height: 250px; overflow: hidden; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r); padding: 22px 20px 112px; transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease); }
-.pp-why-card:hover { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 16px 30px -28px rgba(28,25,21,0.5); }
+.pp-why-card:hover { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 16px 30px -28px rgba(29,29,31,0.5); }
 .pp-why-ic { font-family: var(--font-serif); font-size: 13px; color: var(--honey-600); font-weight: 650; letter-spacing: 0.08em; }
 .pp-why-t { font-size: 15px; font-weight: 700; margin: 12px 0 7px; }
 .pp-why-d { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
@@ -477,11 +492,11 @@ a.pp-brand:hover::after { left: 0; right: 0; }
 }
 .pp-work-brand {
   position: absolute; top: 9px; left: 9px; padding: 3px 9px; border-radius: 999px;
-  background: rgba(28,25,21,0.82); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+  background: rgba(29,29,31,0.82); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
 }
 .pp-work-play {
   position: absolute; right: 10px; bottom: 8px; width: 26px; height: 26px; border-radius: 50%;
-  background: rgba(252,251,248,0.92); color: var(--ink); font-size: 10px;
+  background: rgba(255,255,255,0.92); color: var(--ink); font-size: 10px;
   display: flex; align-items: center; justify-content: center;
 }
 .pp-work-type { margin-top: 12px; color: var(--honey-600); font-size: 10.5px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -532,7 +547,10 @@ a.pp-brand:hover::after { left: 0; right: 0; }
 .pp-partner-art-6 { background-position: 66.666% 100%; }
 .pp-partner-art-7 { background-position: 100% 100%; }
 
-.pp-final { display: grid; grid-template-columns: minmax(170px, .65fr) minmax(0, 1.5fr); align-items: center; gap: 34px; margin-top: 76px; text-align: left; background: var(--surface); border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(32px, 5vw, 52px); box-shadow: 0 14px 34px -22px rgba(70,55,25,0.3); overflow: hidden; }
+.pp-shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; margin: 44px 0 8px; }
+.pp-shot { margin: 0; height: clamp(260px, 32vw, 380px); border-radius: 22px; overflow: hidden; background: var(--surface-2); }
+.pp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pp-final { display: grid; grid-template-columns: minmax(170px, .65fr) minmax(0, 1.5fr); align-items: center; gap: 34px; margin-top: 76px; text-align: left; background: var(--surface); border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(32px, 5vw, 52px); box-shadow: 0 14px 34px -22px rgba(0,0,0,0.3); overflow: hidden; }
 .pp-portrait-wrap { position: relative; width: min(210px, 100%); aspect-ratio: 1; margin: 0 auto; }
 .pp-portrait-wrap::before { content: ""; position: absolute; inset: 7% 0 0 7%; border-radius: 47% 53% 46% 54%; background: #f4c963; transform: rotate(-7deg); }
 .pp-portrait-wrap::after { content: ""; position: absolute; width: 52%; height: 52%; right: -6%; top: -2%; border-top: 3px solid #8071a8; border-right: 3px solid #8071a8; border-radius: 50%; transform: rotate(15deg); opacity: .65; }
@@ -545,6 +563,9 @@ a.pp-brand:hover::after { left: 0; right: 0; }
 
 @media (max-width: 760px) {
   .pp { padding: 0 22px 70px; }
+  .pp-shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 32px; }
+  .pp-shot { height: auto; aspect-ratio: 4 / 5; border-radius: 18px; }
+  .pp-shot-wide { grid-column: 1 / -1; order: -1; aspect-ratio: 3 / 2; }
   .pp-proof { grid-template-columns: 1fr; }
   .pp-stats { grid-template-columns: repeat(2, 1fr); }
   .pp-why { grid-template-columns: 1fr; }

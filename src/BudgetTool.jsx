@@ -49,10 +49,10 @@ const INITIAL_ITEMS = {
 };
 
 const CAT_DEF = [
-  { key: "income", zh: "收入", en: "Income", dot: "#1c1915", target: null, hintZh: "税后到手", hintEn: "after tax" },
-  { key: "needs", zh: "必要", en: "Needs", dot: "#3a352e", target: 0.5 },
+  { key: "income", zh: "收入", en: "Income", dot: "#1d1d1f", target: null, hintZh: "税后到手", hintEn: "after tax" },
+  { key: "needs", zh: "必要", en: "Needs", dot: "#3a3a3c", target: 0.5 },
   { key: "wants", zh: "想要", en: "Wants", dot: "#f4845f", target: 0.3 },
-  { key: "savings", zh: "储蓄与投资", en: "Save & Invest", dot: "#e4a11b", target: 0.2 },
+  { key: "savings", zh: "储蓄与投资", en: "Save & Invest", dot: "#2541f2", target: 0.2 },
 ];
 
 const DONUT_C = 2 * Math.PI * 50;
@@ -219,7 +219,7 @@ export default function BudgetTool({ lang = "zh" }) {
   const donutSegs = [];
   if (income > 0) {
     let acc = 0;
-    [{ v: needs, c: "#3a352e" }, { v: wants, c: "#f4845f" }, { v: savings, c: "#e4a11b" }].forEach((s) => {
+    [{ v: needs, c: "#3a3a3c" }, { v: wants, c: "#f4845f" }, { v: savings, c: "#2541f2" }].forEach((s) => {
       const f = Math.max(0, Math.min(1 - acc, s.v / income));
       if (f <= 0.0001) return;
       donutSegs.push({ color: s.c, dash: (f * DONUT_C).toFixed(2) + " " + DONUT_C.toFixed(2), off: (-acc * DONUT_C).toFixed(2) });
@@ -230,9 +230,9 @@ export default function BudgetTool({ lang = "zh" }) {
 
   // 50/30/20 bars
   const barRows = [
-    { label: tr("必要", "Needs"), v: needs, target: 0.5, color: "#3a352e" },
+    { label: tr("必要", "Needs"), v: needs, target: 0.5, color: "#3a3a3c" },
     { label: tr("想要", "Wants"), v: wants, target: 0.3, color: "#f4845f" },
-    { label: tr("储蓄与投资", "Save & Invest"), v: savings, target: 0.2, color: "#e4a11b" },
+    { label: tr("储蓄与投资", "Save & Invest"), v: savings, target: 0.2, color: "#2541f2" },
   ].map((r) => {
     const ap = income > 0 ? r.v / income : 0;
     return {
@@ -248,15 +248,15 @@ export default function BudgetTool({ lang = "zh" }) {
   // money flow
   const flowSegs = [];
   if (income > 0) {
-    [{ label: tr("必要", "Needs"), v: needs, c: "#3a352e" }, { label: tr("想要", "Wants"), v: wants, c: "#f4845f" }, { label: tr("储蓄", "Save"), v: savings, c: "#e4a11b" }].forEach((d) => {
+    [{ label: tr("必要", "Needs"), v: needs, c: "#3a3a3c" }, { label: tr("想要", "Wants"), v: wants, c: "#f4845f" }, { label: tr("储蓄", "Save"), v: savings, c: "#2541f2" }].forEach((d) => {
       if (d.v <= 0) return;
       flowSegs.push({ label: d.label, color: d.c, pct: Math.round((d.v / income) * 100) + "%", width: (d.v / denom * 100).toFixed(2) + "%", bg: d.c });
     });
     if (unalloc > 0.5)
       flowSegs.push({
-        label: tr("待分配", "Unassigned"), color: "#c4bcaf", pct: Math.round((unalloc / income) * 100) + "%",
+        label: tr("待分配", "Unassigned"), color: "#c7c7cc", pct: Math.round((unalloc / income) * 100) + "%",
         width: (unalloc / denom * 100).toFixed(2) + "%",
-        bg: "repeating-linear-gradient(45deg,#e7e2d8,#e7e2d8 5px,#efebe2 5px,#efebe2 10px)",
+        bg: "repeating-linear-gradient(45deg,#e5e5ea,#e5e5ea 5px,#ededf0 5px,#ededf0 10px)",
       });
   }
 
@@ -271,7 +271,7 @@ export default function BudgetTool({ lang = "zh" }) {
   let runwayNote, runwayColor;
   if (baseline <= 0) { runwayNote = tr("先填必要支出", "Fill needs first"); runwayColor = "var(--ink-300)"; }
   else if (runwayM < 1) { runwayNote = tr("还很薄，先补起来", "Thin — start building"); runwayColor = "#d2691e"; }
-  else if (runwayM < 3) { runwayNote = tr("在路上了，目标 3 个月", "Getting there — aim for 3"); runwayColor = "#c8881a"; }
+  else if (runwayM < 3) { runwayNote = tr("在路上了，目标 3 个月", "Getting there — aim for 3"); runwayColor = "#1a2fcc"; }
   else if (runwayM < 6) { runwayNote = tr("挺稳，可以推到 6 个月", "Solid — push toward 6"); runwayColor = "var(--ink-500)"; }
   else { runwayNote = tr("很扎实 ✦", "Rock solid ✦"); runwayColor = "#1f8a4c"; }
 
@@ -838,10 +838,10 @@ async function renderWallpaper(o) {
   const x = cv.getContext("2d");
   const z = o.lang === "zh";
   const SANS = "'Inter','Noto Sans SC',sans-serif";
-  const SERIF = "'Fraunces','Noto Serif SC',serif";
+  const SERIF = "var(--font-display)";
   const HAND = "'LXGW WenKai','Noto Serif SC',serif";
-  const PAPER = "#f4f2ec", HONEY = "#e4a11b", CORAL = "#f4845f", NEEDS = "#d8cfbe";
-  const MUT = "rgba(244,242,236,0.55)", FAINT = "rgba(244,242,236,0.13)";
+  const PAPER = "#ffffff", HONEY = "#2541f2", CORAL = "#f4845f", NEEDS = "#d8cfbe";
+  const MUT = "rgba(255,255,255,0.55)", FAINT = "rgba(255,255,255,0.13)";
 
   // ground + honey glow
   const grad = x.createLinearGradient(0, 0, W, H);
@@ -849,7 +849,7 @@ async function renderWallpaper(o) {
   x.fillStyle = grad; x.fillRect(0, 0, W, H);
   const gx = land ? W * 0.74 : W * 0.66, gy = land ? H * 0.42 : H * 0.30;
   const glow = x.createRadialGradient(gx, gy, 30, gx, gy, Math.max(W, H) * 0.72);
-  glow.addColorStop(0, "rgba(228,161,27,0.20)"); glow.addColorStop(1, "rgba(228,161,27,0)");
+  glow.addColorStop(0, "rgba(37,65,242,0.20)"); glow.addColorStop(1, "rgba(37,65,242,0)");
   x.fillStyle = glow; x.fillRect(0, 0, W, H);
 
   const period = (() => { const d = new Date(); return z ? `${d.getFullYear()} · ${d.getMonth() + 1}月` : d.toLocaleDateString("en-US", { month: "short", year: "numeric" }); })();
@@ -883,7 +883,7 @@ async function renderWallpaper(o) {
     const colW = w / items.length;
     items.forEach((s, i) => {
       const cx0 = X + i * colW;
-      x.fillStyle = s.faint ? "rgba(244,242,236,0.4)" : s.color;
+      x.fillStyle = s.faint ? "rgba(255,255,255,0.4)" : s.color;
       x.beginPath(); x.arc(cx0 + 7 * k, Y - 7 * k, 7 * k, 0, 7); x.fill();
       x.fillStyle = MUT; x.font = `500 ${24 * k}px ${SANS}`;
       x.fillText(s.label, cx0 + 22 * k, Y);
@@ -898,7 +898,7 @@ async function renderWallpaper(o) {
     x.fillStyle = HONEY; x.font = `600 ${64 * k}px ${SERIF}`;
     x.textAlign = "right"; x.fillText(`${o.freedom}%`, X + w, Y + 6 * k); x.textAlign = "left";
     const ty = Y + 34 * k, th = 14 * k;
-    x.fillStyle = "rgba(244,242,236,0.16)"; rr(x, X, ty, w, th, th / 2); x.fill();
+    x.fillStyle = "rgba(255,255,255,0.16)"; rr(x, X, ty, w, th, th / 2); x.fill();
     const fw = Math.max(th, (o.freedom / 100) * w);
     x.fillStyle = HONEY; rr(x, X, ty, fw, th, th / 2); x.fill();
     if (plane) { const pw = 46 * k; x.drawImage(plane, X + fw - pw / 2, ty - pw * 0.55, pw, pw * (plane.height / plane.width)); }
@@ -951,7 +951,7 @@ async function renderWallpaper(o) {
     // footer
     x.fillStyle = HONEY; x.font = `600 ${28 * k}px ${SANS}`;
     x.fillText("Chaologies · 超说", cx, H * 0.93);
-    x.fillStyle = "rgba(244,242,236,0.4)"; x.font = `500 ${24 * k}px ${SANS}`;
+    x.fillStyle = "rgba(255,255,255,0.4)"; x.font = `500 ${24 * k}px ${SANS}`;
     x.fillText(period, cx, H * 0.955);
   } else {
     // ── landscape (desktop) ──
@@ -981,7 +981,7 @@ async function renderWallpaper(o) {
     // footer
     x.fillStyle = HONEY; x.font = `600 ${28 * k}px ${SANS}`;
     x.fillText("Chaologies · 超说", pad, H - 90 * k);
-    x.fillStyle = "rgba(244,242,236,0.4)"; x.font = `500 ${24 * k}px ${SANS}`;
+    x.fillStyle = "rgba(255,255,255,0.4)"; x.font = `500 ${24 * k}px ${SANS}`;
     x.fillText(period, pad + 280 * k, H - 90 * k);
   }
   return cv;

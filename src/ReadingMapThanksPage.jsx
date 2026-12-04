@@ -122,36 +122,36 @@ export default function ReadingMapThanksPage({ lang: initialLang = "zh", setLang
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f4f2ec", color: "#1c1915", fontFamily: SANS, WebkitFontSmoothing: "antialiased" }}>
+    <div style={{ minHeight: "100vh", background: "#ffffff", color: "#1d1d1f", fontFamily: SANS, WebkitFontSmoothing: "antialiased" }}>
       <style>{`
         .rmty-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;text-decoration:none;background:#fff;border-radius:16px;padding:28px 26px;transition:transform .15s,box-shadow .2s}
-        .rmty-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(70,55,25,.3)}
+        .rmty-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(0,0,0,.3)}
         .rmty-card:active{transform:scale(.98)}
       `}</style>
 
       {/* NAV */}
-      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(244,242,236,0.97)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: "0.5px solid #e7e2d8", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", height: 60 }}>
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(255,255,255,0.97)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: "0.5px solid #e5e5ea", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", height: 60 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
           <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
             <img src="/logo.png" alt="Chaologies" style={{ height: 22, objectFit: "contain", flexShrink: 0 }} />
           </button>
-          <span style={{ color: "#d8d2c7", fontSize: 14 }}>·</span>
-          <span style={{ fontWeight: 600, fontSize: 14, color: "#3a352e", letterSpacing: -0.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <span style={{ color: "#e5e5ea", fontSize: 14 }}>·</span>
+          <span style={{ fontWeight: 600, fontSize: 14, color: "#3a3a3c", letterSpacing: -0.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {lang === "zh" ? "超說閱讀地圖 · 交付頁" : "Reading Map · Delivery"}
           </span>
         </div>
-        <div style={{ display: "flex", gap: 2, background: "#e0dbd1", borderRadius: 20, padding: 3, flexShrink: 0 }}>
-          <button onClick={() => switchLang("zh")} style={{ ...btnBase, background: lang === "zh" ? "#1c1915" : "transparent", color: lang === "zh" ? "#f4f2ec" : "#8a8276" }}>中文</button>
-          <button onClick={() => switchLang("en")} style={{ ...btnBase, background: lang === "en" ? "#1c1915" : "transparent", color: lang === "en" ? "#f4f2ec" : "#8a8276" }}>EN</button>
+        <div style={{ display: "flex", gap: 2, background: "#e0e0e5", borderRadius: 20, padding: 3, flexShrink: 0 }}>
+          <button onClick={() => switchLang("zh")} style={{ ...btnBase, background: lang === "zh" ? "#1d1d1f" : "transparent", color: lang === "zh" ? "#ffffff" : "#6e6e73" }}>中文</button>
+          <button onClick={() => switchLang("en")} style={{ ...btnBase, background: lang === "en" ? "#1d1d1f" : "transparent", color: lang === "en" ? "#ffffff" : "#6e6e73" }}>EN</button>
         </div>
       </nav>
 
       <main style={{ maxWidth: 860, margin: "0 auto", padding: "72px 24px 90px" }}>
         <div style={{ textAlign: "center", marginBottom: 44 }}>
           <div style={{ fontSize: 40, marginBottom: 14 }}>🎉</div>
-          <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 11, letterSpacing: "0.14em", color: "#c8881a", textTransform: "uppercase", marginBottom: 14 }}>{c.eyebrow}</div>
+          <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 11, letterSpacing: "0.14em", color: "#1a2fcc", textTransform: "uppercase", marginBottom: 14 }}>{c.eyebrow}</div>
           <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(28px,4.5vw,40px)", lineHeight: 1.25, letterSpacing: "-.5px", margin: "0 0 14px" }}>{c.title}</h1>
-          <p style={{ fontSize: 15, color: "#6b645b", lineHeight: 1.75, maxWidth: "44ch", margin: "0 auto" }}>{c.sub}</p>
+          <p style={{ fontSize: 15, color: "#6e6e73", lineHeight: 1.75, maxWidth: "44ch", margin: "0 auto" }}>{c.sub}</p>
         </div>
 
         {/* 三個交付入口 */}
@@ -164,29 +164,29 @@ export default function ReadingMapThanksPage({ lang: initialLang = "zh", setLang
               {...(item.internal
                 ? { onClick: (e) => { if (onNavigate) { e.preventDefault(); onNavigate(item.href); } } }
                 : { target: "_blank", rel: "noopener noreferrer" })}
-              style={{ border: item.highlight ? "2px solid #e4a11b" : "1px solid #e0d9cb" }}
+              style={{ border: item.highlight ? "2px solid #2541f2" : "1px solid #e0e0e5" }}
             >
               <span style={{ fontSize: 28, marginBottom: 12 }}>{item.emoji}</span>
-              <span style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 700, color: "#1c1915", marginBottom: 8 }}>{item.name}</span>
-              <span style={{ fontSize: 13.5, lineHeight: 1.65, color: "#6b645b", marginBottom: 18, flex: 1 }}>{item.desc}</span>
-              <span style={{ fontSize: 14, fontWeight: 700, color: item.highlight ? "#e4a11b" : "#6b645b" }}>{item.cta} →</span>
+              <span style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 700, color: "#1d1d1f", marginBottom: 8 }}>{item.name}</span>
+              <span style={{ fontSize: 13.5, lineHeight: 1.65, color: "#6e6e73", marginBottom: 18, flex: 1 }}>{item.desc}</span>
+              <span style={{ fontSize: 14, fontWeight: 700, color: item.highlight ? "#2541f2" : "#6e6e73" }}>{item.cta} →</span>
             </a>
           ))}
         </div>
 
         {/* Notion 安裝注意事項（折疊，不佔首屏） */}
-        <details style={{ background: "#fff", border: "1px solid #e7e2d8", borderRadius: 13, padding: "16px 20px", marginBottom: 28 }}>
-          <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 14, color: "#3a352e" }}>{c.notesTitle}</summary>
+        <details style={{ background: "#fff", border: "1px solid #e5e5ea", borderRadius: 13, padding: "16px 20px", marginBottom: 28 }}>
+          <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 14, color: "#3a3a3c" }}>{c.notesTitle}</summary>
           <ul style={{ margin: "14px 0 4px", paddingLeft: 20, display: "grid", gap: 8 }}>
             {c.notes.map((n, i) => (
-              <li key={i} style={{ fontSize: 13.5, lineHeight: 1.7, color: "#6b645b" }}>{n}</li>
+              <li key={i} style={{ fontSize: 13.5, lineHeight: 1.7, color: "#6e6e73" }}>{n}</li>
             ))}
           </ul>
         </details>
 
-        <p style={{ textAlign: "center", fontSize: 13, color: "#8a8276", margin: "0 0 10px" }}>{c.help}</p>
+        <p style={{ textAlign: "center", fontSize: 13, color: "#6e6e73", margin: "0 0 10px" }}>{c.help}</p>
         <p style={{ textAlign: "center", margin: 0 }}>
-          <a href="/reading-map" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate("/reading-map"); } }} style={{ fontSize: 13, color: "#c8881a", textDecoration: "none" }}>{c.back}</a>
+          <a href="/reading-map" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate("/reading-map"); } }} style={{ fontSize: 13, color: "#1a2fcc", textDecoration: "none" }}>{c.back}</a>
         </p>
       </main>
     </div>

@@ -158,21 +158,21 @@ const INSIDE = [
 // 类别标签（来自数据库的真实分类）
 const TAGS = [
   { zh: "开始的勇气", en: "Courage to Start", c: "#f4845f" },
-  { zh: "卡住了 · 需要动力", en: "I'm Stuck & Need Momentum", c: "#e4a11b" },
+  { zh: "卡住了 · 需要动力", en: "I'm Stuck & Need Momentum", c: "#2541f2" },
   { zh: "产品打造", en: "Offers & Product Creation", c: "#5bc8d4" },
   { zh: "产品验证", en: "Product Validation", c: "#b8a9e8" },
-  { zh: "营销", en: "Marketing", c: "#e4a11b" },
+  { zh: "营销", en: "Marketing", c: "#2541f2" },
   { zh: "获客", en: "Leads", c: "#f4845f" },
   { zh: "理解客户", en: "Customers", c: "#5bc8d4" },
   { zh: "内容创作", en: "Content Creation", c: "#b8a9e8" },
-  { zh: "销售与金钱", en: "Sales & Money", c: "#e4a11b" },
+  { zh: "销售与金钱", en: "Sales & Money", c: "#2541f2" },
   { zh: "赢得注意力", en: "Earning Attention", c: "#f4845f" },
   { zh: "自由职业", en: "Freelancing", c: "#5bc8d4" },
   { zh: "时间管理", en: "Time Management", c: "#b8a9e8" },
-  { zh: "搭建系统", en: "Systems", c: "#e4a11b" },
+  { zh: "搭建系统", en: "Systems", c: "#2541f2" },
   { zh: "自我信任", en: "Self-Trust", c: "#5bc8d4" },
   { zh: "愿景", en: "Vision", c: "#f4845f" },
-  { zh: "…还有 15+ 个", en: "…and 15+ more", c: "#a49c90" },
+  { zh: "…还有 15+ 个", en: "…and 15+ more", c: "#86868b" },
 ];
 
 const FOR_YOU = [

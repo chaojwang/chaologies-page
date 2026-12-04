@@ -129,15 +129,15 @@ const DEFAULTS = {
 };
 
 const COLORS = {
-  ink: "#1c1915",
-  muted: "#6b645b",
-  paper: "#f8f4eb",
-  cream: "#f7eacf",
+  ink: "#1d1d1f",
+  muted: "#6e6e73",
+  paper: "#f5f5f7",
+  cream: "#e9edff",
   coral: "#f4845f",
   yellow: "#f5c842",
   teal: "#78cbd3",
   mint: "#dbe8dc",
-  white: "#fffdf8",
+  white: "#ffffff",
 };
 
 function roundedRect(context, x, y, width, height, radius) {
@@ -273,7 +273,7 @@ function drawPhone(context, width, height, key, focusItems, today, reminder, fon
   context.fillStyle = COLORS.coral;
   roundedRect(context, margin, todayY, cardWidth, 300 * scale, 48 * scale);
   context.fill();
-  context.fillStyle = "#fffaf2";
+  context.fillStyle = "#ffffff";
   context.font = `600 ${27 * scale}px ${font}`;
   context.fillText(c.todayCard, margin + 56 * scale, todayY + 67 * scale);
   context.font = `700 ${47 * scale}px ${font}`;
@@ -308,7 +308,7 @@ function drawDesktop(context, width, height, focusItems, today, reminder, font, 
   context.fillStyle = COLORS.coral;
   roundedRect(context, margin, 470 * scale, leftWidth, 370 * scale, 54 * scale);
   context.fill();
-  context.fillStyle = "#fffaf2";
+  context.fillStyle = "#ffffff";
   context.font = `600 ${26 * scale}px ${font}`;
   context.fillText(c.todayCard, margin + 56 * scale, 550 * scale);
   context.font = `700 ${49 * scale}px ${font}`;

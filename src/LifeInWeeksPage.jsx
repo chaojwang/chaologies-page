@@ -51,15 +51,15 @@ function drawWeekGrid(ctx, options) {
       const py = y + row * (cell + gap);
 
       if (index < elapsed) {
-        ctx.fillStyle = "#777065";
+        ctx.fillStyle = "#6e6e73";
         roundedRect(ctx, px, py, cell, cell, Math.min(cellRadius, cell / 3));
         ctx.fill();
       } else if (index === elapsed && elapsed < TOTAL_WEEKS) {
-        ctx.fillStyle = "#e4a11b";
+        ctx.fillStyle = "#2541f2";
         roundedRect(ctx, px - 1, py - 1, cell + 2, cell + 2, Math.min(cellRadius + 1, cell / 3));
         ctx.fill();
       } else {
-        ctx.strokeStyle = "#d7d0c3";
+        ctx.strokeStyle = "#d2d2d7";
         ctx.lineWidth = Math.max(1, cell * 0.08);
         roundedRect(ctx, px, py, cell, cell, Math.min(cellRadius, cell / 3));
         ctx.stroke();
@@ -72,9 +72,9 @@ function drawWeekGrid(ctx, options) {
 
 function drawLegend(ctx, x, y, size, gap, fontSize) {
   const items = [
-    ["#777065", "已经走过", false],
-    ["#e4a11b", "这一周", false],
-    ["#d7d0c3", "还未到来", true],
+    ["#6e6e73", "已经走过", false],
+    ["#2541f2", "这一周", false],
+    ["#d2d2d7", "还未到来", true],
   ];
   let currentX = x;
   items.forEach(([color, label, outlined]) => {
@@ -88,7 +88,7 @@ function drawLegend(ctx, x, y, size, gap, fontSize) {
       roundedRect(ctx, currentX, y, size, size, Math.max(3, size * .2));
       ctx.fill();
     }
-    ctx.fillStyle = "#8a8276";
+    ctx.fillStyle = "#6e6e73";
     ctx.font = `500 ${fontSize}px "Noto Sans SC", sans-serif`;
     ctx.fillText(label, currentX + size + 12, y + size * .86);
     currentX += gap;
@@ -96,11 +96,11 @@ function drawLegend(ctx, x, y, size, gap, fontSize) {
 }
 
 function drawWallpaperFooter(ctx, width, height, left, right, fontSize) {
-  ctx.fillStyle = "#8a8276";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = `500 ${fontSize}px "Noto Sans SC", sans-serif`;
   ctx.fillText("90 年 × 52 周的简化呈现，不是对寿命的预测。", left, height - 70);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = `700 ${fontSize + 2}px "Noto Sans SC", sans-serif`;
   ctx.fillText("chaologies.com", right, height - 70);
   ctx.textAlign = "left";
@@ -111,13 +111,13 @@ function drawPhoneWallpaper(ctx, width, height, elapsed, intention) {
   const contentWidth = width - left * 2;
   const remaining = TOTAL_WEEKS - elapsed;
 
-  ctx.fillStyle = "#c8881a";
+  ctx.fillStyle = "#1a2fcc";
   ctx.font = '700 24px "Noto Sans SC", sans-serif';
   ctx.fillText("人生周历 · LIFE IN WEEKS", left, 104);
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 72px "Noto Serif SC", serif';
   ctx.fillText("把这一生，摊开来看。", left, 205);
-  ctx.fillStyle = "#6b645b";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = '500 28px "Noto Sans SC", sans-serif';
   ctx.fillText(`已经走过 ${elapsed.toLocaleString("zh-CN")} 周`, left, 277);
   ctx.fillText(`按 90 年计算，约还有 ${remaining.toLocaleString("zh-CN")} 周`, left + 410, 277);
@@ -125,13 +125,13 @@ function drawPhoneWallpaper(ctx, width, height, elapsed, intention) {
 
   const gridHeight = drawWeekGrid(ctx, { x: left, y: 408, width: contentWidth, elapsed, cellRadius: 4 });
   const noteY = 408 + gridHeight + 72;
-  ctx.strokeStyle = "#ddd6ca";
+  ctx.strokeStyle = "#d2d2d7";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(left, noteY);
   ctx.lineTo(width - left, noteY);
   ctx.stroke();
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 34px "Noto Serif SC", serif';
   ctx.fillText((intention.trim() || "接下来的 52 周，我最不想再推迟什么？").slice(0, 28), left, noteY + 74);
   drawWallpaperFooter(ctx, width, height, left, width - left, 19);
@@ -141,13 +141,13 @@ function drawIpadWallpaper(ctx, width, height, elapsed, intention) {
   const left = 120;
   const remaining = TOTAL_WEEKS - elapsed;
 
-  ctx.fillStyle = "#c8881a";
+  ctx.fillStyle = "#1a2fcc";
   ctx.font = '700 29px "Noto Sans SC", sans-serif';
   ctx.fillText("人生周历 · LIFE IN WEEKS", left, 118);
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 94px "Noto Serif SC", serif';
   ctx.fillText("把这一生，摊开来看。", left, 245);
-  ctx.fillStyle = "#6b645b";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = '500 34px "Noto Sans SC", sans-serif';
   ctx.fillText(`已经走过 ${elapsed.toLocaleString("zh-CN")} 周`, left, 330);
   ctx.fillText(`按 90 年计算，约还有 ${remaining.toLocaleString("zh-CN")} 周`, left + 535, 330);
@@ -157,13 +157,13 @@ function drawIpadWallpaper(ctx, width, height, elapsed, intention) {
   const gridX = (width - gridWidth) / 2;
   const gridHeight = drawWeekGrid(ctx, { x: gridX, y: 490, width: gridWidth, elapsed, cellRadius: 4, gap: 4 });
   const noteY = 490 + gridHeight + 65;
-  ctx.strokeStyle = "#ddd6ca";
+  ctx.strokeStyle = "#d2d2d7";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(left, noteY);
   ctx.lineTo(width - left, noteY);
   ctx.stroke();
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 42px "Noto Serif SC", serif';
   ctx.fillText((intention.trim() || "接下来的 52 周，我最不想再推迟什么？").slice(0, 28), left, noteY + 80);
   drawWallpaperFooter(ctx, width, height, left, width - left, 23);
@@ -175,27 +175,27 @@ function drawDesktopWallpaper(ctx, width, height, elapsed, intention) {
   const gridWidth = 720;
   const gridX = width - left - gridWidth;
 
-  ctx.fillStyle = "#c8881a";
+  ctx.fillStyle = "#1a2fcc";
   ctx.font = '700 27px "Noto Sans SC", sans-serif';
   ctx.fillText("人生周历 · LIFE IN WEEKS", left, 132);
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 104px "Noto Serif SC", serif';
   ctx.fillText("把这一生，", left, 285);
   ctx.fillText("摊开来看。", left, 405);
 
-  ctx.fillStyle = "#6b645b";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = '500 34px "Noto Sans SC", sans-serif';
   ctx.fillText(`已经走过 ${elapsed.toLocaleString("zh-CN")} 周`, left, 510);
   ctx.fillText(`按 90 年计算，约还有 ${remaining.toLocaleString("zh-CN")} 周`, left, 566);
   drawLegend(ctx, left, 630, 27, 195, 22);
 
-  ctx.strokeStyle = "#ddd6ca";
+  ctx.strokeStyle = "#d2d2d7";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(left, 755);
   ctx.lineTo(1320, 755);
   ctx.stroke();
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 48px "Noto Serif SC", serif';
   ctx.fillText((intention.trim() || "接下来的 52 周，").slice(0, 21), left, 850);
   if (!intention.trim()) ctx.fillText("我最不想再推迟什么？", left, 918);
@@ -210,7 +210,7 @@ function renderWallpaper(canvas, format, elapsed, intention = "") {
   canvas.width = width;
   canvas.height = height;
 
-  ctx.fillStyle = "#f5f2eb";
+  ctx.fillStyle = "#f5f5f7";
   ctx.fillRect(0, 0, width, height);
 
   if (key === "desktop") drawDesktopWallpaper(ctx, width, height, elapsed, intention);
@@ -225,19 +225,19 @@ function makeShareCard(elapsed) {
   const ctx = canvas.getContext("2d");
   canvas.width = width;
   canvas.height = height;
-  ctx.fillStyle = "#f5f2eb";
+  ctx.fillStyle = "#f5f5f7";
   ctx.fillRect(0, 0, width, height);
 
   const left = 76;
-  ctx.fillStyle = "#c8881a";
+  ctx.fillStyle = "#1a2fcc";
   ctx.font = '700 21px "Noto Sans SC", sans-serif';
   ctx.fillText("人生周历 · LIFE IN WEEKS", left, 92);
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '600 68px "Noto Serif SC", serif';
   ctx.fillText("把这一生，", left, 202);
   ctx.fillText("摊开来看。", left, 294);
 
-  ctx.fillStyle = "#6b645b";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = '500 26px "Noto Sans SC", sans-serif';
   ctx.fillText(`我已经走过 ${elapsed.toLocaleString("zh-CN")} 周。`, left, 368);
   ctx.fillText("接下来的时间，你想留给什么？", left, 410);
@@ -252,11 +252,11 @@ function makeShareCard(elapsed) {
     gap: 3,
   });
 
-  ctx.fillStyle = "#1c1915";
+  ctx.fillStyle = "#1d1d1f";
   ctx.font = '700 22px "Noto Sans SC", sans-serif';
   ctx.fillText("生成你的人生周历", left, height - 94);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#8a8276";
+  ctx.fillStyle = "#6e6e73";
   ctx.font = '500 20px "Noto Sans SC", sans-serif';
   ctx.fillText("chaologies.com", width - left, height - 94);
   ctx.textAlign = "left";

@@ -209,7 +209,7 @@ export default function ReadingMap({
       {/* ------- Toolbar ------- */}
       <div className="rm-toolbar">
         <div className="rm-chips" role="group" aria-label="按能力篩選">
-          <Chip label="全部" color="#1c1915" active={ability === "全部"} onClick={() => setAbility("全部")} />
+          <Chip label="全部" color="#1d1d1f" active={ability === "全部"} onClick={() => setAbility("全部")} />
           {Object.entries(ABILITIES).map(([name, color]) => (
             <Chip key={name} label={name} color={color} active={ability === name} onClick={() => setAbility(name)} />
           ))}
@@ -259,7 +259,7 @@ export default function ReadingMap({
                     aria-label={locked ? `${b.zh}（解鎖完整版）` : `打開 ${b.zh}`}
                   >
                     <div className="rm-card-top">
-                      <span className="rm-ability" style={{ background: ABILITIES[b.ability] + "33", color: "#1c1915", borderColor: ABILITIES[b.ability] }}>
+                      <span className="rm-ability" style={{ background: ABILITIES[b.ability] + "33", color: "#1d1d1f", borderColor: ABILITIES[b.ability] }}>
                         {b.ability}
                       </span>
                       {b.hasZh && <span className="rm-haszh">有中文版</span>}
@@ -383,7 +383,7 @@ function Chip({ label, color, active, onClick }) {
   return (
     <button
       className={`rm-chip ${active ? "on" : ""}`}
-      style={active ? { background: "#1c1915", color: "#fff", borderColor: "#1c1915" } : { borderColor: color }}
+      style={active ? { background: "#1d1d1f", color: "#fff", borderColor: "#1d1d1f" } : { borderColor: color }}
       onClick={onClick}
     >
       <span className="rm-chip-dot" style={{ background: color }} />
@@ -397,8 +397,8 @@ function Style() {
     <style>{`
       .rm-root {
         /* token 對齊 ReadingMapPage（landing）實際值 */
-        --ink: #1c1915; --paper: #faf9f4; --accent: #e4a11b;
-        --sand: #f7eacf; --muted: #8a8276; --line: #e7e2d8;
+        --ink: #1d1d1f; --paper: #ffffff; --accent: #2541f2;
+        --sand: #e9edff; --muted: #6e6e73; --line: #e5e5ea;
         background: var(--paper); color: var(--ink); min-height: 100vh;
         font-family: "Inter", "Noto Sans SC", "Noto Sans TC", system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -439,8 +439,8 @@ function Style() {
       .rm-entry-hint { font-size: 12.5px; color: var(--muted); }
 
       /* Toolbar */
-      .rm-toolbar { position: sticky; top: 0; z-index: 5; background: rgba(250,249,244,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 24px; display: grid; gap: 10px; }
-      .rm-embedded .rm-toolbar { top: 60px; background: rgba(244,242,236,.92); border-top: 1px solid var(--line); border-radius: 0; }
+      .rm-toolbar { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 24px; display: grid; gap: 10px; }
+      .rm-embedded .rm-toolbar { top: 60px; background: rgba(255,255,255,.92); border-top: 1px solid var(--line); border-radius: 0; }
       .rm-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 980px; margin: 0 auto; width: 100%; }
       .rm-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
       .rm-chip-dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -478,7 +478,7 @@ function Style() {
 
       /* 試讀模式：解鎖 CTA + 展開書目 */
       .rm-unlock { display: grid; justify-items: center; gap: 14px; margin-top: 32px; text-align: center; }
-      .rm-unlock-btn { background: var(--accent); color: #fff; border: none; border-radius: 12px; font-family: inherit; font-size: 16.5px; font-weight: 700; padding: 16px 34px; cursor: pointer; box-shadow: 0 10px 26px -12px rgba(196,136,26,.55); transition: filter .15s, transform .15s; }
+      .rm-unlock-btn { background: var(--accent); color: #fff; border: none; border-radius: 12px; font-family: inherit; font-size: 16.5px; font-weight: 700; padding: 16px 34px; cursor: pointer; box-shadow: 0 10px 26px -12px rgba(37,65,242,.55); transition: filter .15s, transform .15s; }
       .rm-unlock-btn:hover { filter: brightness(.94); transform: translateY(-1px); }
       .rm-unlock-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
       .rm-expand-btn { background: none; border: none; font-family: inherit; font-size: 13.5px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-style: dotted; }
@@ -489,7 +489,7 @@ function Style() {
       .rm-table th { text-align: left; font-size: 12px; letter-spacing: .06em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); }
       .rm-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
       .rm-table tr { cursor: pointer; }
-      .rm-table tbody tr:hover { background: #f4f2ec; }
+      .rm-table tbody tr:hover { background: #ffffff; }
       .rm-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
       .rm-td-zh { font-weight: 600; }
       .rm-td-en { font-size: 12px; color: var(--muted); }
@@ -497,7 +497,7 @@ function Style() {
       .rm-td-line { max-width: 340px; line-height: 1.6; }
 
       /* Drawer */
-      .rm-overlay { position: fixed; inset: 0; background: rgba(28,25,21,.4); z-index: 200; display: flex; justify-content: flex-end; }
+      .rm-overlay { position: fixed; inset: 0; background: rgba(29,29,31,.4); z-index: 200; display: flex; justify-content: flex-end; }
       .rm-drawer { background: var(--paper); width: min(480px, 100%); height: 100%; overflow-y: auto; padding: 40px 32px 60px; position: relative; animation: rm-in .22s ease; }
       @keyframes rm-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .rm-drawer { animation: none; } .rm-card, .rm-entry { transition: none; } }

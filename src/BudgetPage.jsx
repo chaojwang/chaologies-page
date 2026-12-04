@@ -116,15 +116,15 @@ export default function BudgetPage({ lang, setLang, onBack, onNavigate }) {
           <div className="bpx-napkin">
             <div className="bpx-napkin-title">{c.exTitle}</div>
             <div className="bpx-nrow">
-              <span className="bpx-ndot" style={{ background: "#1c1915" }} />
+              <span className="bpx-ndot" style={{ background: "#1d1d1f" }} />
               <span className="bpx-nlabel">{c.exInc}</span>
               <div className="bpx-ntrack solid" />
               <span className="bpx-nval">¥18,000</span>
             </div>
             <div className="bpx-nrow">
-              <span className="bpx-ndot" style={{ background: "#3a352e" }} />
+              <span className="bpx-ndot" style={{ background: "#3a3a3c" }} />
               <span className="bpx-nlabel">{c.exNeed}</span>
-              <div className="bpx-ntrack"><div className="bpx-nfill" style={{ width: "50%", background: "#3a352e" }} /></div>
+              <div className="bpx-ntrack"><div className="bpx-nfill" style={{ width: "50%", background: "#3a3a3c" }} /></div>
               <span className="bpx-nval muted">50%</span>
             </div>
             <div className="bpx-nrow">
@@ -172,7 +172,7 @@ export default function BudgetPage({ lang, setLang, onBack, onNavigate }) {
           <div className="bpx-steps">
             <div className="bpx-step">
               <div className="bpx-step-ic" style={{ transform: "rotate(-3deg)" }}>
-                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M8 23 Q7 12 9 10 Q19 8 28 9.5 Q30 16 29 27 Q19 30 11 28.5 Q8 27 8 23Z" /><path d="M30.5 8.5 l4 4 -11 11 -5.2 1.2 1.2 -5.2z" fill="#f7eacf" stroke="var(--honey)" /></svg>
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M8 23 Q7 12 9 10 Q19 8 28 9.5 Q30 16 29 27 Q19 30 11 28.5 Q8 27 8 23Z" /><path d="M30.5 8.5 l4 4 -11 11 -5.2 1.2 1.2 -5.2z" fill="#e9edff" stroke="var(--honey)" /></svg>
               </div>
               <div className="bpx-step-body">
                 <div className="bpx-step-h"><span className="bpx-step-t">{c.s1t}</span><span className="bpx-step-n">01</span></div>
@@ -182,7 +182,7 @@ export default function BudgetPage({ lang, setLang, onBack, onNavigate }) {
             </div>
             <div className="bpx-step">
               <div className="bpx-step-ic" style={{ transform: "rotate(2.5deg)" }}>
-                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20 Q20 7 36 20 Q20 33 4 20Z" /><circle cx="20" cy="20" r="6" fill="#f7eacf" stroke="var(--honey)" /></svg>
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20 Q20 7 36 20 Q20 33 4 20Z" /><circle cx="20" cy="20" r="6" fill="#e9edff" stroke="var(--honey)" /></svg>
               </div>
               <div className="bpx-step-body">
                 <div className="bpx-step-h"><span className="bpx-step-t">{c.s2t}</span><span className="bpx-step-n">02</span></div>
@@ -192,7 +192,7 @@ export default function BudgetPage({ lang, setLang, onBack, onNavigate }) {
             </div>
             <div className="bpx-step">
               <div className="bpx-step-ic" style={{ transform: "rotate(-2deg)" }}>
-                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="14" x2="32" y2="14" /><circle cx="25" cy="14" r="4.5" fill="#f7eacf" stroke="var(--honey)" /><line x1="8" y1="26" x2="32" y2="26" /><circle cx="14" cy="26" r="4.5" fill="#f7eacf" stroke="var(--honey)" /></svg>
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="14" x2="32" y2="14" /><circle cx="25" cy="14" r="4.5" fill="#e9edff" stroke="var(--honey)" /><line x1="8" y1="26" x2="32" y2="26" /><circle cx="14" cy="26" r="4.5" fill="#e9edff" stroke="var(--honey)" /></svg>
               </div>
               <div className="bpx-step-body">
                 <div className="bpx-step-h"><span className="bpx-step-t">{c.s3t}</span><span className="bpx-step-n">03</span></div>
@@ -294,13 +294,13 @@ const CSS = `
 
 /* napkin sketch */
 .bpx-napkin-wrap { position: relative; }
-.bpx-napkin { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 20px; padding: 24px 26px 22px; animation: bpx-floaty 6s ease-in-out infinite; box-shadow: 0 22px 46px -24px rgba(70,55,25,.45); }
+.bpx-napkin { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 20px; padding: 24px 26px 22px; animation: bpx-floaty 6s ease-in-out infinite; box-shadow: 0 22px 46px -24px rgba(0,0,0,.45); }
 .bpx-napkin-title { font-family: var(--font-hand); font-size: 15px; color: var(--ink-500); margin-bottom: 18px; letter-spacing: 0.2px; }
 .bpx-nrow { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; }
 .bpx-ndot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .bpx-nlabel { width: 48px; font-size: 13px; color: var(--ink-700); }
 .bpx-ntrack { flex: 1; height: 9px; border-radius: 5px; background: var(--line-2); }
-.bpx-ntrack.solid { background: #1c1915; }
+.bpx-ntrack.solid { background: #1d1d1f; }
 .bpx-nfill { height: 100%; border-radius: 5px; }
 .bpx-nval { font-family: var(--font-serif); font-size: 14px; width: 64px; text-align: right; }
 .bpx-nval.muted { color: var(--ink-500); }

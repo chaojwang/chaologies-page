@@ -1,54 +1,57 @@
 /* ═════════════════════════════════════════════════════
-   Chaologies — Design System (warm ivory paper · honey)
-   Ported from chaologies-design-system/ui_kits/personal-page
+   Chaologies — Design System v3 (minimal · Klein blue)
+   旧页面的样式也在这里，靠下面的变量统一换色换字体
    ═════════════════════════════════════════════════════ */
 
 :root {
-  /* Paper & ink */
-  --paper:   #f4f2ec;
-  --surface: #ffffff;
-  --surface-2: #efebe2;
-  --ink:     #1c1915;
-  --ink-2:   #6b645b;
-  --ink-3:   #a49c90;
-  --ink-4:   #c4bcaf;
-  /* Full warm-ink scale (design-system names, used by the budget tool) */
-  --ink-900: #1c1915;
-  --ink-700: #3a352e;
-  --ink-500: #6b645b;
-  --ink-400: #8a8276;
-  --ink-300: #a49c90;
-  --ink-200: #c4bcaf;
-  --ink-100: #d8d2c7;
-  --line:    #e7e2d8;
-  --line-2:  #efebe2;
-  --line-dashed: #e0d9cb;
+  /* Chaologies v3 — minimal tech: white · graphite · Klein blue.
+     变量名沿用旧版（--honey 现在就是强调蓝），旧页面会一起换色。 */
+  --paper:   #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #ededf0;
+  --ink:     #1d1d1f;
+  --ink-2:   #6e6e73;
+  --ink-3:   #86868b;
+  --ink-4:   #c7c7cc;
+  --ink-900: #1d1d1f;
+  --ink-700: #3a3a3c;
+  --ink-500: #515154;
+  --ink-400: #6e6e73;
+  --ink-300: #76767b;
+  --ink-200: #c7c7cc;
+  --ink-100: #e5e5ea;
+  --line:    #e5e5ea;
+  --line-2:  #efeff2;
+  --line-dashed: #e0e0e5;
 
-  /* Honey accent */
-  --honey:      #e4a11b;
-  --honey-600:  #c8881a;
-  --honey-soft: #f7eacf;
+  /* Accent: Klein blue */
+  --honey:      #2541f2;
+  --honey-600:  #1a2fcc;
+  --honey-soft: #e9edff;
+  --accent:     #2541f2;
 
-  /* Freedom palette */
-  --coral:    #f4845f;
-  --yellow:   #f5c842;
-  --teal:     #5bc8d4;
+  /* Doodle palette (hand-drawn marks) */
+  --coral:    #ff7a59;
+  --yellow:   #ffc93c;
+  --teal:     #9cc9ff;
   --lavender: #b8a9e8;
 
   /* Logo */
-  --logo-navy: #1c2444;
-  --logo-wave: #5bc8d4;
+  --logo-navy: #1d1d1f;
+  --logo-wave: #2541f2;
 
   /* Fonts */
-  --font-sans:  "Inter", "Noto Sans SC", system-ui, sans-serif;
-  --font-serif: "Fraunces", "Noto Serif SC", Georgia, serif;
-  --font-hand:  "LXGW WenKai", "Noto Serif SC", serif;
+  --font-sans:  "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-hand:  "LXGW WenKai", "Noto Sans SC", serif;
+  /* 大标题：中文用思源黑体粗体（Mac 上也统一），英文用 Inter */
+  --font-display: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 
   /* Shape & motion */
-  --r:       16px;
-  --r-sm:    11px;
-  --lift:    0 14px 34px -16px rgba(70, 55, 25, 0.28);
-  --lift-sm: 0 6px 16px -10px rgba(70, 55, 25, 0.22);
+  --r:       20px;
+  --r-sm:    12px;
+  --lift:    0 22px 44px -26px rgba(0, 0, 0, 0.22);
+  --lift-sm: 0 10px 22px -14px rgba(0, 0, 0, 0.18);
   --ease:    0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -83,11 +86,11 @@ button { font-family: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 38px; padding: 8px 15px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--line); cursor: pointer;
-  box-shadow: 0 7px 18px -15px rgba(28, 25, 21, 0.7);
+  box-shadow: 0 7px 18px -15px rgba(29,29,31, 0.7);
   transition: color var(--ease), gap var(--ease), transform var(--ease), border-color var(--ease), background var(--ease), box-shadow var(--ease);
 }
 .nav-link::after { content: "\2192"; color: var(--honey); transition: transform var(--ease); }
-.nav-link:hover { color: var(--ink); gap: 10px; transform: translateY(-2px); border-color: var(--ink-3); box-shadow: 0 12px 24px -18px rgba(28, 25, 21, 0.75); }
+.nav-link:hover { color: var(--ink); gap: 10px; transform: translateY(-2px); border-color: var(--ink-3); box-shadow: 0 12px 24px -18px rgba(29,29,31, 0.75); }
 .nav-link:hover::after { transform: translateX(2px); }
 .nav-link:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
 .blog-link { background: var(--honey-soft); border-color: #eed9aa; color: #7d5711; }
@@ -122,7 +125,7 @@ button { font-family: inherit; }
 .avatar {
   width: 148px; height: 148px; border-radius: 50%;
   object-fit: cover; object-position: center 12%;
-  box-shadow: 0 14px 34px -16px rgba(70, 55, 25, 0.32);
+  box-shadow: 0 14px 34px -16px rgba(0,0,0, 0.32);
 }
 .bubble {
   position: absolute; top: -18px; left: 120px;
@@ -233,7 +236,7 @@ button { font-family: inherit; }
 }
 
 /* ── Subscribe ────────────────────────────────────────── */
-.subscribe { margin-top: 22px; padding: 22px 22px 20px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 14px 34px -22px rgba(70, 55, 25, 0.22); }
+.subscribe { margin-top: 22px; padding: 22px 22px 20px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 14px 34px -22px rgba(0,0,0, 0.22); }
 .sub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
 .sub-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--honey); }
 .plane { width: 42px; height: auto; opacity: 0.92; flex-shrink: 0; }
@@ -297,7 +300,7 @@ button { font-family: inherit; }
 /* ── Site-wide subscribe modal ─────────────────────────── */
 .sm-overlay {
   position: fixed; inset: 0; z-index: 100;
-  background: rgba(28, 25, 21, 0.55); backdrop-filter: blur(5px);
+  background: rgba(29,29,31, 0.55); backdrop-filter: blur(5px);
   display: flex; align-items: center; justify-content: center; padding: 24px;
   animation: wq-fade 0.2s ease;
 }
@@ -550,7 +553,7 @@ button { font-family: inherit; }
 .blog-signup {
   margin-top: 38px; padding: 26px; background: var(--surface);
   border: 1px solid var(--line-2); border-radius: 18px;
-  box-shadow: 0 14px 34px -22px rgba(70, 55, 25, 0.3);
+  box-shadow: 0 14px 34px -22px rgba(0,0,0, 0.3);
 }
 .blog-lead { font-size: 14px; color: var(--ink-2); margin-bottom: 16px; }
 .blog-lead b {
@@ -631,7 +634,7 @@ button { font-family: inherit; }
 .about-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 92% 8%, rgba(228, 161, 27, 0.12), transparent 22rem),
+    radial-gradient(circle at 92% 8%, rgba(37,65,242, 0.12), transparent 22rem),
     var(--paper);
   color: var(--ink);
 }
@@ -647,7 +650,7 @@ button { font-family: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid rgba(28, 25, 21, 0.08);
+  border-bottom: 1px solid rgba(29,29,31, 0.08);
 }
 .about-back {
   display: inline-flex;
@@ -758,7 +761,7 @@ button { font-family: inherit; }
   display: grid;
   place-items: center;
   padding: 44px 28px 62px;
-  border: 1px solid rgba(28, 25, 21, 0.08);
+  border: 1px solid rgba(29,29,31, 0.08);
   border-radius: 48% 48% 34% 34% / 36% 36% 20% 20%;
   background:
     linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(247, 234, 207, 0.56)),
@@ -771,7 +774,7 @@ button { font-family: inherit; }
   content: "";
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(228, 161, 27, 0.28);
+  border: 1px solid rgba(37,65,242, 0.28);
 }
 .about-portrait-stage::before { width: 360px; height: 360px; top: 24px; right: -120px; }
 .about-portrait-stage::after { width: 220px; height: 220px; bottom: -100px; left: -70px; }
@@ -780,7 +783,7 @@ button { font-family: inherit; }
   width: min(290px, 80%);
   aspect-ratio: 1;
   padding: 9px;
-  border: 1px solid rgba(28, 25, 21, 0.12);
+  border: 1px solid rgba(29,29,31, 0.12);
   border-radius: 50%;
   background: var(--surface);
   z-index: 1;
@@ -816,7 +819,7 @@ button { font-family: inherit; }
 
 .about-section {
   padding: 102px 0;
-  border-top: 1px solid rgba(28, 25, 21, 0.1);
+  border-top: 1px solid rgba(29,29,31, 0.1);
   scroll-margin-top: 30px;
 }
 .about-section-head {
@@ -1005,14 +1008,14 @@ button { font-family: inherit; }
 }
 .about-work-cover-money {
   color: #fff;
-  background: linear-gradient(145deg, #1c1915, #45361f);
+  background: linear-gradient(145deg, #1d1d1f, #45361f);
 }
 .about-work-cover-money::before {
   width: 180px;
   height: 180px;
   top: -62px;
   right: -46px;
-  border: 35px solid rgba(228, 161, 27, 0.75);
+  border: 35px solid rgba(37,65,242, 0.75);
 }
 .about-work-cover-money::after {
   width: 78px;
@@ -1020,7 +1023,7 @@ button { font-family: inherit; }
   left: 34px;
   top: 36px;
   background: var(--honey);
-  box-shadow: 0 0 0 14px rgba(228, 161, 27, 0.12);
+  box-shadow: 0 0 0 14px rgba(37,65,242, 0.12);
 }
 .about-work-cover-life {
   color: var(--ink);
@@ -1364,7 +1367,7 @@ a.about-project-card:hover { transform: translateY(-4px); border-color: var(--in
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #f4f2ec;
+  background: #ffffff;
 }
 
 .creator-money-frame {
@@ -1373,5 +1376,5 @@ a.about-project-card:hover { transform: translateY(-4px); border-color: var(--in
   height: 100vh;
   height: 100dvh;
   border: 0;
-  background: #f4f2ec;
+  background: #ffffff;
 }

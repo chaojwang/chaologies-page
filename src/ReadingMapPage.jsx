@@ -162,34 +162,34 @@ function MapVisual({ lang, caption, caption2 }) {
   ];
   const cx = 260, cy = 202;
   return (
-    <div style={{ position: "relative", background: "#fbfaf6", border: "1px solid #e7e2d8", borderRadius: 18, boxShadow: "0 16px 44px -18px rgba(70,55,25,.25)", padding: "26px 18px 16px", overflow: "hidden" }}>
-      <div style={{ position: "absolute", top: 14, left: 18, fontFamily: SANS, fontSize: 10, fontWeight: 600, letterSpacing: ".14em", color: "#c4bcaf", textTransform: "uppercase" }}>READING MAP · 101+</div>
-      <div style={{ position: "absolute", top: 12, right: 16, fontSize: 15, color: "#d8d2c7" }}>✦</div>
+    <div style={{ position: "relative", background: "#fbfaf6", border: "1px solid #e5e5ea", borderRadius: 18, boxShadow: "0 16px 44px -18px rgba(0,0,0,.25)", padding: "26px 18px 16px", overflow: "hidden" }}>
+      <div style={{ position: "absolute", top: 14, left: 18, fontFamily: SANS, fontSize: 10, fontWeight: 600, letterSpacing: ".14em", color: "#c7c7cc", textTransform: "uppercase" }}>READING MAP · 101+</div>
+      <div style={{ position: "absolute", top: 12, right: 16, fontSize: 15, color: "#e5e5ea" }}>✦</div>
       <svg viewBox="0 0 520 400" style={{ width: "100%", height: "auto", display: "block" }}>
         <g opacity="0.35">
-          <circle cx="470" cy="352" r="20" fill="none" stroke="#c4bcaf" strokeWidth="1" />
-          <path d="M470 336 L474 352 L470 368 L466 352 Z" fill="#c4bcaf" />
-          <text x="470" y="330" textAnchor="middle" fontSize="9" fill="#a49c90" fontFamily={SANS}>N</text>
+          <circle cx="470" cy="352" r="20" fill="none" stroke="#c7c7cc" strokeWidth="1" />
+          <path d="M470 336 L474 352 L470 368 L466 352 Z" fill="#c7c7cc" />
+          <text x="470" y="330" textAnchor="middle" fontSize="9" fill="#86868b" fontFamily={SANS}>N</text>
         </g>
         {nodes.map((n, i) => (
           <path key={i} d={`M ${cx} ${cy} Q ${(cx + n.x) / 2 + (i % 2 ? 18 : -18)} ${(cy + n.y) / 2} ${n.x} ${n.y}`} fill="none" stroke="#c9bfa8" strokeWidth="1.3" strokeDasharray="4 5" className="rm-route" style={{ animationDelay: `${0.15 * i}s` }} />
         ))}
         <g>
-          <circle cx={cx} cy={cy} r="34" fill="#f7eacf" stroke="#e4a11b" strokeWidth="1.5" />
+          <circle cx={cx} cy={cy} r="34" fill="#e9edff" stroke="#2541f2" strokeWidth="1.5" />
           <text x={cx} y={cy + 8} textAnchor="middle" fontSize="26">📖</text>
         </g>
         {DIMENSIONS.map((d, i) => {
           const n = nodes[i];
           return (
             <g key={i} className="rm-node" style={{ animationDelay: `${0.7 + 0.12 * i}s` }}>
-              <circle cx={n.x} cy={n.y} r="26" fill="#ffffff" stroke="#e0d9cb" strokeWidth="1.2" />
-              <text x={n.x} y={n.y + 5.5} textAnchor="middle" fontSize={lang === "zh" ? 15 : 10.5} fill="#3a352e" fontFamily={SERIF} fontWeight="600">{lang === "zh" ? d.zh : d.en}</text>
+              <circle cx={n.x} cy={n.y} r="26" fill="#ffffff" stroke="#e0e0e5" strokeWidth="1.2" />
+              <text x={n.x} y={n.y + 5.5} textAnchor="middle" fontSize={lang === "zh" ? 15 : 10.5} fill="#3a3a3c" fontFamily={SERIF} fontWeight="600">{lang === "zh" ? d.zh : d.en}</text>
             </g>
           );
         })}
       </svg>
-      <p style={{ textAlign: "center", fontFamily: SERIF, fontSize: 12.5, color: "#a49c90", margin: "10px 0 4px", letterSpacing: ".04em" }}>{caption}</p>
-      {caption2 && <p style={{ textAlign: "center", fontFamily: SANS, fontSize: 11, color: "#c4bcaf", margin: "0 0 4px", letterSpacing: ".04em" }}>{caption2}</p>}
+      <p style={{ textAlign: "center", fontFamily: SERIF, fontSize: 12.5, color: "#86868b", margin: "10px 0 4px", letterSpacing: ".04em" }}>{caption}</p>
+      {caption2 && <p style={{ textAlign: "center", fontFamily: SANS, fontSize: 11, color: "#c7c7cc", margin: "0 0 4px", letterSpacing: ".04em" }}>{caption2}</p>}
     </div>
   );
 }
@@ -224,16 +224,16 @@ function UpdateForm({ lang, label }) {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} style={{ display: "flex", alignItems: "center", background: "#fff", borderRadius: 999, padding: "5px 5px 5px 18px", border: "1.5px solid #e7e2d8", maxWidth: 430, margin: "0 auto" }}>
+      <form onSubmit={handleSubmit} style={{ display: "flex", alignItems: "center", background: "#fff", borderRadius: 999, padding: "5px 5px 5px 18px", border: "1.5px solid #e5e5ea", maxWidth: 430, margin: "0 auto" }}>
         <input
           type="email" required value={email}
           onChange={(e) => { setEmail(e.target.value); setSubState("idle"); }}
           placeholder={lang === "zh" ? "你的郵件地址" : "Your email address"}
-          style={{ flex: 1, border: "none", background: "transparent", fontSize: 14, color: "#1c1915", outline: "none", minWidth: 0, fontFamily: SANS }}
+          style={{ flex: 1, border: "none", background: "transparent", fontSize: 14, color: "#1d1d1f", outline: "none", minWidth: 0, fontFamily: SANS }}
         />
-        <button type="submit" disabled={subState === "loading"} style={{ flexShrink: 0, padding: "11px 22px", borderRadius: 999, background: "#e4a11b", color: "#fff", fontSize: 14, fontWeight: 700, border: "none", cursor: "pointer", whiteSpace: "nowrap", transition: "background .15s", fontFamily: SANS }}
-          onMouseEnter={e => e.currentTarget.style.background = "#c8881a"}
-          onMouseLeave={e => e.currentTarget.style.background = "#e4a11b"}
+        <button type="submit" disabled={subState === "loading"} style={{ flexShrink: 0, padding: "11px 22px", borderRadius: 999, background: "#2541f2", color: "#fff", fontSize: 14, fontWeight: 700, border: "none", cursor: "pointer", whiteSpace: "nowrap", transition: "background .15s", fontFamily: SANS }}
+          onMouseEnter={e => e.currentTarget.style.background = "#1a2fcc"}
+          onMouseLeave={e => e.currentTarget.style.background = "#2541f2"}
         >
           {subState === "loading" ? "…" : label}
         </button>
@@ -260,10 +260,10 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
     fontFamily: SANS, fontWeight: 600, fontSize: 13,
     padding: "6px 14px", transition: "background 0.15s,color 0.15s",
   };
-  const eyebrowStyle = { fontFamily: SANS, fontWeight: 600, fontSize: 11, letterSpacing: "0.14em", color: "#a49c90", textTransform: "uppercase", marginBottom: 14 };
+  const eyebrowStyle = { fontFamily: SANS, fontWeight: 600, fontSize: 11, letterSpacing: "0.14em", color: "#86868b", textTransform: "uppercase", marginBottom: 14 };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f4f2ec", color: "#1c1915", fontFamily: SANS, WebkitFontSmoothing: "antialiased" }}>
+    <div style={{ minHeight: "100vh", background: "#ffffff", color: "#1d1d1f", fontFamily: SANS, WebkitFontSmoothing: "antialiased" }}>
       <style>{`
         @keyframes drawIn{to{stroke-dashoffset:0}}
         @keyframes rmFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -271,10 +271,10 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
         @media(prefers-reduced-motion:reduce){*{animation:none!important}}
         .rm-route{animation:rmDash 6s linear infinite}
         .rm-node{opacity:0;animation:rmFade .7s ease forwards}
-        .rm-layer{background:#fff;border:1px dashed #d8d2c7;border-radius:14px;padding:24px 22px;transition:border-color .25s,transform .25s,box-shadow .25s}
-        .rm-layer:hover{border-color:#a49c90;transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(70,55,25,.3)}
+        .rm-layer{background:#fff;border:1px dashed #e5e5ea;border-radius:14px;padding:24px 22px;transition:border-color .25s,transform .25s,box-shadow .25s}
+        .rm-layer:hover{border-color:#86868b;transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(0,0,0,.3)}
         .rm-buy{text-decoration:none;display:flex;flex-direction:column;border-radius:14px;padding:26px 22px;text-align:left;transition:transform .15s,border-color .2s,box-shadow .2s}
-        .rm-buy:hover{transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(70,55,25,.3)}
+        .rm-buy:hover{transform:translateY(-3px);box-shadow:0 10px 26px -16px rgba(0,0,0,.3)}
         .rm-buy:active{transform:scale(.98)}
         .rm-hero{display:grid;grid-template-columns:1fr 540px;gap:52px;align-items:center}
         .rm-prob{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
@@ -282,17 +282,17 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
       `}</style>
 
       {/* NAV */}
-      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(244,242,236,0.97)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: "0.5px solid #e7e2d8", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", height: 60 }}>
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(255,255,255,0.97)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderBottom: "0.5px solid #e5e5ea", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 40px", height: 60 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
           <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
             <img src="/logo.png" alt="Chaologies" style={{ height: 22, objectFit: "contain", flexShrink: 0 }} />
           </button>
-          <span style={{ color: "#d8d2c7", fontSize: 14 }}>·</span>
-          <span style={{ fontWeight: 600, fontSize: 14, color: "#3a352e", letterSpacing: -0.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.navTitle}</span>
+          <span style={{ color: "#e5e5ea", fontSize: 14 }}>·</span>
+          <span style={{ fontWeight: 600, fontSize: 14, color: "#3a3a3c", letterSpacing: -0.3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.navTitle}</span>
         </div>
-        <div style={{ display: "flex", gap: 2, background: "#e0dbd1", borderRadius: 20, padding: 3, flexShrink: 0 }}>
-          <button onClick={() => switchLang("zh")} style={{ ...btnBase, background: lang === "zh" ? "#1c1915" : "transparent", color: lang === "zh" ? "#f4f2ec" : "#8a8276" }}>中文</button>
-          <button onClick={() => switchLang("en")} style={{ ...btnBase, background: lang === "en" ? "#1c1915" : "transparent", color: lang === "en" ? "#f4f2ec" : "#8a8276" }}>EN</button>
+        <div style={{ display: "flex", gap: 2, background: "#e0e0e5", borderRadius: 20, padding: 3, flexShrink: 0 }}>
+          <button onClick={() => switchLang("zh")} style={{ ...btnBase, background: lang === "zh" ? "#1d1d1f" : "transparent", color: lang === "zh" ? "#ffffff" : "#6e6e73" }}>中文</button>
+          <button onClick={() => switchLang("en")} style={{ ...btnBase, background: lang === "en" ? "#1d1d1f" : "transparent", color: lang === "en" ? "#ffffff" : "#6e6e73" }}>EN</button>
         </div>
       </nav>
 
@@ -301,7 +301,7 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
         <div className="rm-hero">
           <div>
             <div style={eyebrowStyle}>✦ &nbsp;{c.eyebrow}</div>
-            <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,3.9vw,46px)", lineHeight: 1.3, color: "#1c1915", letterSpacing: "-.5px", margin: "0 0 22px", textWrap: "balance" }}>
+            <h1 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(30px,3.9vw,46px)", lineHeight: 1.3, color: "#1d1d1f", letterSpacing: "-.5px", margin: "0 0 22px", textWrap: "balance" }}>
               {c.heroL1}<br />
               {c.heroL2}
               <span style={{ position: "relative", whiteSpace: "nowrap" }}>
@@ -313,20 +313,20 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
               {c.heroMid}
               {c.heroL3 && <><br />{c.heroL3}</>}
             </h1>
-            <p style={{ fontSize: 15.5, lineHeight: 1.8, color: "#6b645b", maxWidth: "44ch", margin: "0 0 32px", whiteSpace: "pre-line" }}>{c.heroSub}</p>
+            <p style={{ fontSize: 15.5, lineHeight: 1.8, color: "#6e6e73", maxWidth: "44ch", margin: "0 0 32px", whiteSpace: "pre-line" }}>{c.heroSub}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-              <a href="#map-entry" style={{ background: "#e4a11b", color: "#fff", fontWeight: 700, fontSize: 15, padding: "15px 30px", borderRadius: 10, textDecoration: "none", display: "inline-block", transition: "background .15s" }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "#c8881a"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "#e4a11b"; }}
+              <a href="#map-entry" style={{ background: "#2541f2", color: "#fff", fontWeight: 700, fontSize: 15, padding: "15px 30px", borderRadius: 10, textDecoration: "none", display: "inline-block", transition: "background .15s" }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "#1a2fcc"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "#2541f2"; }}
               >{c.heroCta} →</a>
-              <a href="#free-preview" style={{ color: "#8a8276", fontSize: 15, fontWeight: 600, textDecoration: "none", borderBottom: "1px solid #c4bcaf", paddingBottom: 1 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "#3a352e"; e.currentTarget.style.borderColor = "#6b645b"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = "#8a8276"; e.currentTarget.style.borderColor = "#c4bcaf"; }}
+              <a href="#free-preview" style={{ color: "#6e6e73", fontSize: 15, fontWeight: 600, textDecoration: "none", borderBottom: "1px solid #c7c7cc", paddingBottom: 1 }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = "#3a3a3c"; e.currentTarget.style.borderColor = "#6e6e73"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = "#6e6e73"; e.currentTarget.style.borderColor = "#c7c7cc"; }}
               >{c.heroSecondary}</a>
             </div>
           </div>
           <div style={{ width: "100%" }}>
-            <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", borderRadius: 16, overflow: "hidden", background: "#000", boxShadow: "0 16px 50px rgba(28,25,21,0.14)" }}>
+            <div style={{ position: "relative", width: "100%", paddingBottom: "56.25%", borderRadius: 16, overflow: "hidden", background: "#000", boxShadow: "0 16px 50px rgba(29,29,31,0.14)" }}>
               <iframe
                 src="https://player.bilibili.com/player.html?isOutside=true&aid=116560597354746&bvid=BV1dU5T6XEqx&cid=38278073982&p=1"
                 style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
@@ -338,8 +338,8 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
       </section>
 
       {/* QUOTE BAND — 共情句 */}
-      <div style={{ background: "#1c1915", padding: "44px 40px", textAlign: "center" }}>
-        <p style={{ fontFamily: SERIF, fontSize: "clamp(19px,2.8vw,27px)", lineHeight: 1.75, color: "#f4f2ec", letterSpacing: ".05em", margin: 0, whiteSpace: "pre-line" }}>{c.bandQuote}</p>
+      <div style={{ background: "#1d1d1f", padding: "44px 40px", textAlign: "center" }}>
+        <p style={{ fontFamily: SERIF, fontSize: "clamp(19px,2.8vw,27px)", lineHeight: 1.75, color: "#ffffff", letterSpacing: ".05em", margin: 0, whiteSpace: "pre-line" }}>{c.bandQuote}</p>
       </div>
 
       {/* PROBLEM — 左地图视觉 + 右短文案 */}
@@ -349,26 +349,26 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
             <MapVisual lang={lang} caption={c.mapCaption} caption2={c.mapCaption2} />
             <div>
               <div style={eyebrowStyle}>{c.probEyebrow}</div>
-              <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(26px,3.4vw,36px)", lineHeight: 1.35, color: "#1c1915", letterSpacing: "-.4px", margin: "0 0 22px" }}>{c.probTitle}</h2>
-              <p style={{ fontFamily: SERIF, fontSize: 17, lineHeight: 2, color: "#3a352e", whiteSpace: "pre-line", margin: 0 }}>{c.probBody}</p>
+              <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(26px,3.4vw,36px)", lineHeight: 1.35, color: "#1d1d1f", letterSpacing: "-.4px", margin: "0 0 22px" }}>{c.probTitle}</h2>
+              <p style={{ fontFamily: SERIF, fontSize: 17, lineHeight: 2, color: "#3a3a3c", whiteSpace: "pre-line", margin: 0 }}>{c.probBody}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* SIX LAYERS */}
-      <section style={{ background: "#f4f2ec", padding: "80px 40px" }}>
+      <section style={{ background: "#ffffff", padding: "80px 40px" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 42 }}>
             <div style={eyebrowStyle}>{c.layerEyebrow}</div>
             <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(26px,3.6vw,36px)", lineHeight: 1.3, letterSpacing: "-.4px", margin: 0 }}>{c.layerTitle}</h2>
-            {c.layerSub && <p style={{ fontSize: 14.5, color: "#6b645b", maxWidth: "46ch", margin: "12px auto 0", lineHeight: 1.7 }}>{c.layerSub}</p>}
+            {c.layerSub && <p style={{ fontSize: 14.5, color: "#6e6e73", maxWidth: "46ch", margin: "12px auto 0", lineHeight: 1.7 }}>{c.layerSub}</p>}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 14 }}>
             {LAYERS.map((l, i) => (
               <div key={i} className="rm-layer" style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span style={{ fontFamily: SERIF, fontSize: 14, color: "#a49c90", border: "1px solid #e0d9cb", borderRadius: "50%", width: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{l.n}</span>
-                <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 19.5, lineHeight: 1.45, color: "#1c1915", margin: 0 }}>{lang === "zh" ? l.zh : l.en}</h3>
+                <span style={{ fontFamily: SERIF, fontSize: 14, color: "#86868b", border: "1px solid #e0e0e5", borderRadius: "50%", width: 30, height: 30, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{l.n}</span>
+                <h3 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 19.5, lineHeight: 1.45, color: "#1d1d1f", margin: 0 }}>{lang === "zh" ? l.zh : l.en}</h3>
               </div>
             ))}
           </div>
@@ -384,9 +384,9 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
           </div>
           <div style={{ display: "grid", gap: 14 }}>
             {ENTRIES.map((u, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, background: "#f9f7f1", border: "1px solid #efebe2", borderRadius: 13, padding: "20px 24px" }}>
-                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: "#c8881a", letterSpacing: ".08em", flexShrink: 0 }}>0{i + 1}</span>
-                <span style={{ fontFamily: SERIF, fontSize: "clamp(16.5px,2.2vw,19.5px)", fontWeight: 600, lineHeight: 1.6, color: "#1c1915" }}>{lang === "zh" ? u.zh : u.en}</span>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, background: "#f9f7f1", border: "1px solid #ededf0", borderRadius: 13, padding: "20px 24px" }}>
+                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: "#1a2fcc", letterSpacing: ".08em", flexShrink: 0 }}>0{i + 1}</span>
+                <span style={{ fontFamily: SERIF, fontSize: "clamp(16.5px,2.2vw,19.5px)", fontWeight: 600, lineHeight: 1.6, color: "#1d1d1f" }}>{lang === "zh" ? u.zh : u.en}</span>
               </div>
             ))}
           </div>
@@ -394,13 +394,13 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
       </section>
 
       {/* FREE PREVIEW — 試讀區：嵌入 ReadingMap，前 6 本免費全覽 */}
-      <section id="free-preview" style={{ background: "#f4f2ec", borderTop: "0.5px solid #e7e2d8", padding: "76px 0 56px" }}>
+      <section id="free-preview" style={{ background: "#ffffff", borderTop: "0.5px solid #e5e5ea", padding: "76px 0 56px" }}>
         <div style={{ textAlign: "center", padding: "0 24px", marginBottom: 30 }}>
           <div style={eyebrowStyle}>{c.tryEyebrow}</div>
           <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(25px,3.4vw,34px)", lineHeight: 1.3, letterSpacing: "-.4px", margin: "0 0 12px" }}>{c.tryTitle}</h2>
-          <p style={{ fontSize: 14.5, color: "#6b645b", maxWidth: "46ch", margin: "0 auto", lineHeight: 1.7 }}>{c.trySub}</p>
+          <p style={{ fontSize: 14.5, color: "#6e6e73", maxWidth: "46ch", margin: "0 auto", lineHeight: 1.7 }}>{c.trySub}</p>
         </div>
-        <Suspense fallback={<div style={{ minHeight: 320, display: "grid", placeItems: "center", color: "#a49c90", fontSize: 14 }}>…</div>}>
+        <Suspense fallback={<div style={{ minHeight: 320, display: "grid", placeItems: "center", color: "#86868b", fontSize: 14 }}>…</div>}>
           <ReadingMap
             embedded
             freePreview={6}
@@ -410,30 +410,30 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
       </section>
 
       {/* QUOTE BAND 2 — 帶走一個認知，就開始發生關係 */}
-      <div style={{ background: "#1c1915", padding: "44px 40px", textAlign: "center" }}>
-        <p style={{ fontFamily: SERIF, fontSize: "clamp(19px,2.8vw,27px)", lineHeight: 1.75, color: "#f4f2ec", letterSpacing: ".05em", margin: 0, whiteSpace: "pre-line" }}>{c.band2Quote}</p>
+      <div style={{ background: "#1d1d1f", padding: "44px 40px", textAlign: "center" }}>
+        <p style={{ fontFamily: SERIF, fontSize: "clamp(19px,2.8vw,27px)", lineHeight: 1.75, color: "#ffffff", letterSpacing: ".05em", margin: 0, whiteSpace: "pre-line" }}>{c.band2Quote}</p>
       </div>
 
       {/* PURCHASE — 主转化区 */}
-      <section id="map-entry" style={{ background: "#f7eacf", padding: "80px 40px" }}>
+      <section id="map-entry" style={{ background: "#e9edff", padding: "80px 40px" }}>
         <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ ...eyebrowStyle, color: "#c8881a" }}>{c.buyEyebrow}</div>
+          <div style={{ ...eyebrowStyle, color: "#1a2fcc" }}>{c.buyEyebrow}</div>
           <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(28px,3.8vw,38px)", lineHeight: 1.25, letterSpacing: "-.5px", margin: "0 0 12px" }}>{c.buyTitle}</h2>
-          <p style={{ fontSize: 15, color: "#6b645b", maxWidth: "46ch", margin: "0 auto 38px", lineHeight: 1.7 }}>{c.buyNote}</p>
+          <p style={{ fontSize: 15, color: "#6e6e73", maxWidth: "46ch", margin: "0 auto 38px", lineHeight: 1.7 }}>{c.buyNote}</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14, maxWidth: 680, margin: "0 auto" }}>
             {PURCHASE.map((p, i) => (
               <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className="rm-buy"
                 style={p.highlight
-                  ? { background: "#fff", border: "2px solid #e4a11b" }
-                  : { background: "#fff", border: "1px solid #e0d9cb" }}
+                  ? { background: "#fff", border: "2px solid #2541f2" }
+                  : { background: "#fff", border: "1px solid #e0e0e5" }}
               >
-                <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: ".1em", color: p.highlight ? "#e4a11b" : "#a49c90", textTransform: "uppercase" }}>{c[p.subKey]}</span>
-                <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700, color: "#1c1915", margin: "6px 0 14px" }}>{p.name}</span>
-                <span style={{ fontSize: 14, fontWeight: 700, color: p.highlight ? "#e4a11b" : "#6b645b" }}>{c.buyGo} →</span>
+                <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: ".1em", color: p.highlight ? "#2541f2" : "#86868b", textTransform: "uppercase" }}>{c[p.subKey]}</span>
+                <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700, color: "#1d1d1f", margin: "6px 0 14px" }}>{p.name}</span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: p.highlight ? "#2541f2" : "#6e6e73" }}>{c.buyGo} →</span>
               </a>
             ))}
           </div>
-          <p style={{ fontSize: 13, color: "#8a8276", lineHeight: 1.7, maxWidth: 560, margin: "20px auto 0" }}>{c.buyAllNote}</p>
+          <p style={{ fontSize: 13, color: "#6e6e73", lineHeight: 1.7, maxWidth: 560, margin: "20px auto 0" }}>{c.buyAllNote}</p>
         </div>
       </section>
 
@@ -443,41 +443,41 @@ export default function ReadingMapPage({ lang: initialLang = "zh", setLang: setP
           <style>{`@media(max-width:820px){.rm-why{grid-template-columns:1fr!important}.rm-why-avatar{margin:0 auto}}`}</style>
           <div className="rm-why-avatar" style={{ justifySelf: "center", position: "relative", width: 220, height: 220 }}>
             <svg viewBox="0 0 220 220" style={{ position: "absolute", inset: 0 }}>
-              <circle cx="110" cy="110" r="103" fill="none" stroke="#e0d9cb" strokeWidth="1.5" strokeDasharray="5 7" />
-              <circle cx="110" cy="110" r="88" fill="#f7eacf" />
+              <circle cx="110" cy="110" r="103" fill="none" stroke="#e0e0e5" strokeWidth="1.5" strokeDasharray="5 7" />
+              <circle cx="110" cy="110" r="88" fill="#e9edff" />
             </svg>
             <img src="/avatar.jpg" alt="Chao" style={{ position: "absolute", left: 30, top: 30, width: 160, height: 160, borderRadius: "50%", objectFit: "cover" }} />
             <span style={{ position: "absolute", right: 8, top: 12, fontSize: 22 }}>📖</span>
           </div>
           <div>
             <div style={eyebrowStyle}>{c.whyEyebrow}</div>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 30, lineHeight: 1.2, color: "#1c1915", letterSpacing: "-.4px", margin: "0 0 22px" }}>{c.whyGreeting} 👋</h2>
-            <p style={{ fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.95, color: "#3a352e", whiteSpace: "pre-line", margin: "0 0 26px" }}>{c.whyBody}</p>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, borderTop: "0.5px solid #e7e2d8", paddingTop: 20 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#1c1915" }}>Chao</span>
-              <span style={{ fontSize: 13, color: "#a49c90" }}>· Chaologies 超說</span>
+            <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 30, lineHeight: 1.2, color: "#1d1d1f", letterSpacing: "-.4px", margin: "0 0 22px" }}>{c.whyGreeting} 👋</h2>
+            <p style={{ fontFamily: SERIF, fontSize: 15.5, lineHeight: 1.95, color: "#3a3a3c", whiteSpace: "pre-line", margin: "0 0 26px" }}>{c.whyBody}</p>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, borderTop: "0.5px solid #e5e5ea", paddingTop: 20 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "#1d1d1f" }}>Chao</span>
+              <span style={{ fontSize: 13, color: "#86868b" }}>· Chaologies 超說</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* UPDATES — 邮件订阅（地图持续生长） */}
-      <section id="updates" style={{ background: "#f4f2ec", borderTop: "0.5px solid #e7e2d8", padding: "78px 40px" }}>
+      <section id="updates" style={{ background: "#ffffff", borderTop: "0.5px solid #e5e5ea", padding: "78px 40px" }}>
         <div style={{ maxWidth: 620, margin: "0 auto", textAlign: "center" }}>
           <div style={{ fontSize: 32, marginBottom: 10 }}>🌱</div>
           <div style={eyebrowStyle}>{c.updEyebrow}</div>
           <h2 style={{ fontFamily: SERIF, fontWeight: 700, fontSize: "clamp(25px,3.4vw,34px)", lineHeight: 1.3, letterSpacing: "-.4px", margin: "0 0 14px" }}>{c.updTitle}</h2>
-          <p style={{ fontSize: 15, color: "#6b645b", lineHeight: 1.75, margin: "0 auto 26px", maxWidth: "46ch", whiteSpace: "pre-line" }}>{c.updSub}</p>
+          <p style={{ fontSize: 15, color: "#6e6e73", lineHeight: 1.75, margin: "0 auto 26px", maxWidth: "46ch", whiteSpace: "pre-line" }}>{c.updSub}</p>
           <UpdateForm lang={lang} label={c.updCta} />
-          <p style={{ fontSize: 12.5, color: "#a49c90", margin: "14px 0 0", fontStyle: "italic" }}>{c.updFine}</p>
+          <p style={{ fontSize: 12.5, color: "#86868b", margin: "14px 0 0", fontStyle: "italic" }}>{c.updFine}</p>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: "#fff", borderTop: "0.5px solid #e7e2d8", padding: "48px 40px 42px", textAlign: "center" }}>
+      <footer style={{ background: "#fff", borderTop: "0.5px solid #e5e5ea", padding: "48px 40px 42px", textAlign: "center" }}>
         <img src="/logo.png" alt="Chaologies" style={{ height: 28, objectFit: "contain", margin: "0 auto 14px" }} />
-        <p style={{ fontFamily: SERIF, fontSize: 15, lineHeight: 1.6, color: "#8a8276", margin: "0 0 6px", letterSpacing: ".12em" }}>{c.footerQuote}</p>
-        <p style={{ fontSize: 12, color: "#c4bcaf", margin: 0 }}>© 2026 Chaologies. All rights reserved.</p>
+        <p style={{ fontFamily: SERIF, fontSize: 15, lineHeight: 1.6, color: "#6e6e73", margin: "0 0 6px", letterSpacing: ".12em" }}>{c.footerQuote}</p>
+        <p style={{ fontSize: 12, color: "#c7c7cc", margin: 0 }}>© 2026 Chaologies. All rights reserved.</p>
       </footer>
     </div>
   );
