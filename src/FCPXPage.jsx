@@ -1,4 +1,4 @@
-const COURSE_URL = "https://app0v0tctza4800.pc.xiaoe-tech.com/p/t_pc/goods_pc_detail/goods_detail/course_2Z80SD8YWOGbjWWEqHEh6Q5lTZk";
+const COURSE_URL = "https://www.bilibili.com/cheese/play/ss293468062";
 
 function PrimaryBtn({ href, children, size = "md" }) {
   const pad = size === "lg" ? "16px 32px" : "10px 22px";
@@ -63,7 +63,7 @@ const CHECKLIST = [
   "Final Cut Pro X 从零到能用",
   "口播剪辑三部曲完整工作流",
   "课程资料包（模板 · 快捷键手册）",
-  "Creator OS 将来免费升级",
+  "以后并入口播课，凭购买记录免费升级",
 ];
 
 export default function FCPXPage({ onBack }) {
@@ -77,7 +77,7 @@ export default function FCPXPage({ onBack }) {
             SimpleGrowth Academy
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <span style={{ fontSize: 14, color: "var(--ink-500)" }}>¥599</span>
+            <span style={{ fontSize: 14, color: "var(--ink-500)" }}>¥365</span>
             <PrimaryBtn href={COURSE_URL}>立即购课</PrimaryBtn>
           </div>
         </div>
@@ -101,10 +101,10 @@ export default function FCPXPage({ onBack }) {
               <span style={{ color: "var(--honey)" }}>该怎么剪？</span>
             </h1>
             <p style={{ margin: "28px 0 0", fontSize: 18, lineHeight: 1.75, color: "var(--ink-500)", fontFamily: "var(--font-serif)", maxWidth: 460 }}>
-              30 节录播课，带你从零建立一套口播剪辑工作流——用 Final Cut Pro，剪出专业质感的视频。
+              33 节录播课，带你从零建立一套口播剪辑工作流——用 Final Cut Pro，剪出专业质感的视频。
             </p>
             <div style={{ margin: "40px 0 0", display: "flex", gap: 0, alignItems: "stretch" }}>
-              <Stat value="30+" label="节录播课" />
+              <Stat value="33" label="节录播课" />
               <StatDivider />
               <div>
                 <div style={{ fontSize: 30, fontWeight: 700, color: "var(--ink-900)", letterSpacing: -1 }}>40万+</div>
@@ -117,8 +117,8 @@ export default function FCPXPage({ onBack }) {
               </div>
             </div>
             <div style={{ margin: "40px 0 0", display: "flex", flexDirection: "column", gap: 14, alignItems: "flex-start" }}>
-              <PrimaryBtn href={COURSE_URL} size="lg">¥599 · 立即购课，开始剪辑 →</PrimaryBtn>
-              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--honey)", background: "var(--honey-soft)", padding: "4px 10px", borderRadius: 6 }}>✦ 现在购买，Creator OS 升级永久免费</span>
+              <PrimaryBtn href={COURSE_URL} size="lg">¥365 · 去 B 站课堂购课 →</PrimaryBtn>
+              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--honey)", background: "var(--honey-soft)", padding: "4px 10px", borderRadius: 6 }}>✦ 以后并入口播课，已购同学免费升级</span>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function FCPXPage({ onBack }) {
           <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-400)" }}>课程结构</span>
           <div style={{ margin: "16px 0 0", display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
             <h2 style={{ fontSize: 36, fontWeight: 700, letterSpacing: -0.5, color: "#fff", margin: 0 }}>三步，剪完一条口播视频</h2>
-            <span style={{ fontSize: 16, color: "rgba(255,255,255,0.35)" }}>30+ 节课 · 全程录播 · 永久有效</span>
+            <span style={{ fontSize: 16, color: "rgba(255,255,255,0.35)" }}>33 节课 · 全程录播 · 永久有效</span>
           </div>
           <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
             {STEPS.map((s) => (
@@ -199,9 +199,9 @@ export default function FCPXPage({ onBack }) {
       <section style={{ borderTop: "0.5px solid var(--line)", background: "var(--paper)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 40px" }}>
           <div style={{ maxWidth: 560, margin: "0 auto", background: "var(--surface)", border: "0.5px solid var(--line)", borderRadius: 16, padding: "52px 48px", textAlign: "center" }}>
-            <span style={{ fontSize: 12, fontWeight: 700, color: "var(--honey)", background: "var(--honey-soft)", padding: "4px 12px", borderRadius: 6, letterSpacing: "0.05em" }}>2026 预售中</span>
-            <div style={{ marginTop: 28, fontSize: 52, fontWeight: 700, letterSpacing: -2, color: "var(--ink-900)" }}>¥599</div>
-            <div style={{ fontSize: 14, color: "var(--ink-400)", marginTop: 6 }}>30+ 节录播课 · 永久有效 · Creator OS 升级免费</div>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "var(--honey)", background: "var(--honey-soft)", padding: "4px 12px", borderRadius: 6, letterSpacing: "0.05em" }}>B 站课堂 · 已上线</span>
+            <div style={{ marginTop: 28, fontSize: 52, fontWeight: 700, letterSpacing: -2, color: "var(--ink-900)" }}>¥365</div>
+            <div style={{ fontSize: 14, color: "var(--ink-400)", marginTop: 6 }}>33 节录播课 · 永久有效 · 并入口播课后免费升级</div>
             <div style={{ margin: "36px auto", display: "flex", flexDirection: "column", gap: 13, textAlign: "left", maxWidth: 340 }}>
               {CHECKLIST.map((item) => (
                 <div key={item} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -213,6 +213,12 @@ export default function FCPXPage({ onBack }) {
             <PrimaryBtn href={COURSE_URL} size="lg">立即购课，开始剪辑 →</PrimaryBtn>
             <p style={{ margin: "20px 0 0", fontSize: 12, color: "var(--ink-300)" }}>知识付费虚拟产品，购买后不设退款，请慎重下单</p>
           </div>
+          <div style={{ maxWidth: 560, margin: "20px auto 0", background: "var(--honey-soft)", borderRadius: 12, padding: "18px 24px", textAlign: "left" }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink-900)" }}>这门课以后会并入口播课</div>
+            <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-700)", lineHeight: 1.7 }}>
+              已经买过的同学（包括之前在小鹅通买的），把购买记录发到 <a href="mailto:chao@chaologies.com" style={{ color: "inherit" }}>chao@chaologies.com</a>，我把口播课的入口回给你，免费升级。
+            </p>
+          </div>
         </div>
       </section>
 
@@ -220,7 +226,7 @@ export default function FCPXPage({ onBack }) {
       <footer style={{ borderTop: "0.5px solid var(--line)", padding: "28px 40px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ fontSize: 13, color: "var(--ink-400)" }}>SimpleGrowth Academy · by Chao</span>
-          <a href="https://app0v0tctza4800.pc.xiaoe-tech.com" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--ink-400)", textDecoration: "none" }}>进入课程平台 →</a>
+          <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--ink-400)", textDecoration: "none" }}>去 B 站课堂上课 →</a>
         </div>
       </footer>
 

@@ -66,15 +66,14 @@ const COPY = {
 };
 
 const PURCHASE = [
-  { key: "p1", subKey: "p1Sub", name: "小鹅通", price: "¥52", href: "https://irw5t.xetlk.com/s/1mXSPR", highlight: true },
-  { key: "p2", sub: "Bilibili Mall", name: "B站商城", price: "¥52", href: "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40799137&loadingShow=1&noTitleBar=1" },
+  { key: "p2", subKey: "p1Sub", name: "B站商城", price: "¥52", highlight: true, href: "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40799137&loadingShow=1&noTitleBar=1" },
   { key: "p3", subKey: "p3Sub", name: "Gumroad", price: "S$5.99", href: "https://1408889899058.gumroad.com/l/kcbinp" },
-  { key: "p4", sub: "RedNote", name: "小红书", priceKey: "p4Price", href: "http://xhslink.com/o/aXfIJM9reZ" },
+  { key: "p4", sub: "RedNote", name: "小红书", price: "¥52", href: "https://www.xiaohongshu.com/goods-detail/6b0fc1e77bc719000139a4d2?t=1796606297724&xsec_token=ABd9pTjQEPBnJNnYRd4D_9Y1_nzOsybQR4uukyZLXmvI8%3D&xsec_source=app_arkselfshare" },
 ];
 
 const SOCIAL = [
   { icon: "/icons/bilibili.png", href: "https://www.bilibili.com/video/BV18nDSBSEez/", title: "Bilibili" },
-  { icon: "/icons/xiaohongshu.png", href: "http://xhslink.com/o/aXfIJM9reZ", title: "小红书" },
+  { icon: "/icons/xiaohongshu.png", href: "https://www.xiaohongshu.com/goods-detail/6b0fc1e77bc719000139a4d2?t=1796606297724&xsec_token=ABd9pTjQEPBnJNnYRd4D_9Y1_nzOsybQR4uukyZLXmvI8%3D&xsec_source=app_arkselfshare", title: "小红书" },
   { icon: "/icons/gumroad.png", href: "https://1408889899058.gumroad.com/l/kcbinp", title: "Gumroad" },
   { icon: "/icons/youtube.png", href: "https://chaologies.com", title: "YouTube" },
   { icon: "/icons/instagram.png", href: "https://chaologies.com", title: "Instagram" },
@@ -300,7 +299,7 @@ export default function NotionWeeklyPage({ lang: initialLang = "zh", setLang: se
             <h2 style={{ fontFamily: "'Fraunces','Noto Serif SC',serif", fontWeight: 700, fontSize: 40, lineHeight: 1.1, color: "#1d1d1f", letterSpacing: -0.8, margin: "0 0 16px" }}>{c.buyTitle}</h2>
             <p style={{ fontSize: 14, lineHeight: 1.65, color: "#6e6e73", maxWidth: 480, margin: "0 auto" }}>{c.buyNote}</p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
             {PURCHASE.map((p) => (
               <a key={p.key} href={p.href} target="_blank" rel="noopener noreferrer"
                 className="notion-buy-card"

@@ -151,7 +151,7 @@ const ENTRIES = [
 const PURCHASE = [
   { name: "B站商城", subKey: "buyCn", href: "https://mall.bilibili.com/neul-next/detailuniversal/detail.html?page=detailuniversal_detail&itemsId=40994927&loadingShow=1&noTitleBar=1#noReffer=true&msource=merchant_share", highlight: true },
   { name: "Gumroad", subKey: "buyIntl", href: "https://1408889899058.gumroad.com/l/Books" },
-  { name: "小紅書", subKey: "buyRed", href: "http://xhslink.com/o/8txd25qexbN" },
+  { name: "小紅書", subKey: "buyRed", href: "https://www.xiaohongshu.com/goods-detail/6b0fb7557542400001bec52d?t=1796606297724&xsec_token=ABc5o6McjeeaXWQAQNVTyBsaQOM4OpP09J11Bi1CVFjcY%3D&xsec_source=app_arkselfshare" },
 ];
 
 // ── 地图视觉：中心一本书，虚线连向七个维度节点 ──
